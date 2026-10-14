@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tyler Island Studios – Art, sculpture, photography and film</title>
+<meta name="description" content="Tyler Island Studios is a multidisciplinary creative practice working across fine art, sculpture, documentary photography, filmmaking, installation and mixed media. Based in New England.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%2314292e%22/><path d=%22M0 40 Q25 28 50 40 T100 40%22 stroke=%22%2368b5a8%22 stroke-width=%228%22 fill=%22none%22/><path d=%22M0 62 Q25 50 50 62 T100 62%22 stroke=%22%23e6e9e6%22 stroke-width=%228%22 fill=%22none%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500;75..125,700;75..125,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet">
+
+<style>
+  /* ===== COLORS: fog, tarred ink, harbor, verdigris, driftwood ===== */
+  :root {
+    --fog: #e6e9e6;
+    --ink: #1a2327;
+    --harbor: #14292e;
+    --verdigris: #2f7d71;
+    --verdigris-light: #68b5a8;
+    --drift: #5f6a6b;
+    --line: #c3cbc8;
+    --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--fog);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.1875rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration-color: var(--verdigris); text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+  a:hover { color: var(--verdigris); }
+  :focus-visible { outline: 3px solid var(--verdigris); outline-offset: 3px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--fog); padding: 0.5rem 1rem; z-index: 10; }
+  .skip:focus { left: 0; }
+
+  /* ===== Top bar ===== */
+  .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.75rem 2rem; padding: 1.5rem 0; }
+  .brand { font-family: var(--display); font-stretch: 112%; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; text-decoration: none; }
+  .brand:hover { color: inherit; }
+  .topbar nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; font-family: var(--display); font-weight: 500; font-size: 1rem; }
+  .topbar nav a { text-decoration: none; color: var(--drift); }
+  .topbar nav a:hover { color: var(--verdigris); }
+
+  /* ===== Hero ===== */
+  .hero { padding: clamp(2.5rem, 7vw, 5.5rem) 0 0; }
+  .hero h1 {
+    font-family: var(--display);
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: clamp(2.6rem, 9.2vw, 7.6rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    margin: 0;
+    max-width: 14ch;
+  }
+  .hero .lede {
+    font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+    line-height: 1.5;
+    max-width: 44ch;
+    margin: 2rem 0 0;
+    color: var(--drift);
+  }
+
+  /* Tide lines: drawn once on page load, the page's one moment of motion */
+  .tide { display: block; width: 100%; height: auto; margin-top: clamp(2rem, 5vw, 4rem); overflow: visible; }
+  .tide path { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.6s cubic-bezier(.3,.6,.2,1) forwards; }
+  .tide path:nth-child(1) { stroke: var(--harbor); animation-delay: 0s; }
+  .tide path:nth-child(2) { stroke: var(--verdigris); animation-delay: .25s; }
+  .tide path:nth-child(3) { stroke: var(--verdigris-light); animation-delay: .5s; }
+  .tide path:nth-child(4) { stroke: var(--drift); animation-delay: .75s; }
+  .tide path:nth-child(5) { stroke: var(--line); animation-delay: 1s; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .tide path { animation: none; stroke-dashoffset: 0; }
+  }
+
+  /* ===== Sections ===== */
+  section { padding: clamp(3rem, 7vw, 5.5rem) 0; border-top: 1px solid var(--line); }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem clamp(2rem, 6vw, 5rem); }
+  h2 { font-family: var(--display); font-stretch: 112%; font-weight: 800; font-size: clamp(1.6rem, 3.4vw, 2.2rem); letter-spacing: -0.03em; line-height: 1.1; margin: 0; }
+  .prose p { margin: 0 0 1.15rem; max-width: 64ch; }
+  .prose p:first-child { font-size: 1.4rem; line-height: 1.5; }
+  .prose p:last-child { margin-bottom: 0; }
+
+  /* ===== Practice list ===== */
+  .practice { list-style: none; margin: 0; padding: 0; }
+  .practice li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 0.25rem 2rem; padding: 1.25rem 0; border-top: 1px solid var(--line); }
+  .practice li:first-child { border-top: 0; padding-top: 0; }
+  .practice h3 { font-family: var(--display); font-stretch: 105%; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.015em; margin: 0; }
+  .practice p { margin: 0; color: var(--drift); max-width: 52ch; }
+
+  .themes { margin: 2.5rem 0 0; padding-top: 1.5rem; border-top: 2px solid var(--ink); font-family: var(--display); font-stretch: 112%; font-weight: 700; font-size: clamp(1.15rem, 2.4vw, 1.6rem); letter-spacing: -0.02em; line-height: 1.4; }
+  .themes span { color: var(--verdigris); }
+
+  /* ===== Selected work gallery ===== */
+  .gallery { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+  .gallery figure { margin: 0; }
+  .gallery .g1 { grid-column: span 7; }
+  .gallery .g2 { grid-column: span 5; }
+  .gallery .g3 { grid-column: span 4; }
+  .gallery .g4 { grid-column: span 4; }
+  .gallery .g5 { grid-column: span 4; }
+  .gallery .g6 { grid-column: span 12; }
+  .gallery img, .ph { display: block; width: 100%; background: #d3d9d6; }
+  .ph {
+    display: grid; place-items: center; text-align: center; padding: 1rem;
+    font-family: var(--display); font-size: 0.95rem; color: var(--drift);
+    background-image: repeating-linear-gradient(0deg, #d3d9d6 0 22px, #cbd2cf 22px 24px);
+  }
+  .g1 .ph { aspect-ratio: 4 / 3; } .g2 .ph { aspect-ratio: 4 / 5; }
+  .g3 .ph, .g4 .ph, .g5 .ph { aspect-ratio: 1 / 1; } .g6 .ph { aspect-ratio: 21 / 9; }
+  .gallery figcaption { margin-top: 0.6rem; font-size: 1rem; color: var(--drift); }
+  .gallery figcaption strong { font-family: var(--display); font-weight: 700; color: var(--ink); }
+
+  /* ===== Studio services ===== */
+  .services { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; }
+  .services li { padding: 1rem 0; border-top: 1px solid var(--line); font-family: var(--display); font-stretch: 105%; font-weight: 700; font-size: 1.2rem; letter-spacing: -0.01em; }
+
+  /* ===== Contact (dark band) ===== */
+  .contact { background: var(--harbor); color: var(--fog); border-top: 0; }
+  .contact h2 { color: var(--fog); }
+  .contact p { color: #aebcbc; max-width: 48ch; margin: 1rem 0 0; }
+  .contact .mail { display: inline-block; margin-top: 1.5rem; font-family: var(--display); font-stretch: 118%; font-weight: 800; font-size: clamp(1.4rem, 4.6vw, 3rem); letter-spacing: -0.035em; color: var(--fog); text-decoration-color: var(--verdigris-light); word-break: break-word; }
+  .contact .mail:hover { color: var(--verdigris-light); }
+  .contact .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 2rem; font-family: var(--display); font-weight: 500; }
+  .contact :focus-visible { outline-color: var(--verdigris-light); }
+  footer { background: var(--harbor); color: #8fa0a0; padding: 0 0 2.5rem; font-size: 0.95rem; }
+  footer .wrap { border-top: 1px solid #2b4247; padding-top: 1.5rem; }
+
+  /* ===== Mobile ===== */
+  @media (max-width: 800px) {
+    .split { grid-template-columns: 1fr; }
+    .practice li { grid-template-columns: 1fr; }
+    .services { grid-template-columns: 1fr; }
+    .gallery { gap: 1.25rem; }
+    .gallery .g1, .gallery .g2, .gallery .g3, .gallery .g4, .gallery .g5, .gallery .g6 { grid-column: span 12; }
+    .g6 .ph { aspect-ratio: 16 / 9; }
+  }
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="#top">Tyler Island Studios</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#practice">Practice</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#studio">Studio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="hero" id="top">
+    <h1>Preserving stories, reimagining materials.</h1>
+    <p class="lede">A multidisciplinary creative practice in New England, working across fine art, sculpture, documentary photography, filmmaking, installation and mixed media.</p>
+
+    <svg class="tide" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path pathLength="1" d="M0 20 C150 4 250 36 400 20 S650 4 800 20 S1050 36 1200 20"/>
+      <path pathLength="1" d="M0 44 C150 28 250 60 400 44 S650 28 800 44 S1050 60 1200 44"/>
+      <path pathLength="1" d="M0 68 C150 52 250 84 400 68 S650 52 800 68 S1050 84 1200 68"/>
+      <path pathLength="1" d="M0 92 C150 76 250 108 400 92 S650 76 800 92 S1050 108 1200 92"/>
+      <path pathLength="1" d="M0 116 C150 100 250 132 400 116 S650 100 800 116 S1050 132 1200 116"/>
+    </svg>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="wrap split">
+      <h2>About Tyler Island Studios</h2>
+      <div class="prose">
+        <p>Tyler Island Studios is a multidisciplinary creative practice working across fine art, sculpture, documentary photography, filmmaking, installation, and mixed media.</p>
+        <p>Founded by artist, filmmaker, and creative producer Tyler Island, the studio explores the relationships between material, memory, history, cultural identity, and place. Through contemporary interpretations of traditional forms, reclaimed materials, and visual storytelling, the work examines how objects, landscapes, and personal histories carry meaning across generations.</p>
+        <p>Rooted in the maritime heritage, architecture, and cultural landscapes of New England, Tyler Island’s artistic practice extends internationally, drawing inspiration from diverse communities, historical traditions, and lived experiences.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRACTICE ===== -->
+  <section id="practice">
+    <div class="wrap split">
+      <h2>The practice</h2>
+      <div>
+        <ul class="practice">
+          <li>
+            <h3>Sculpture</h3>
+            <p>Reclaimed and found materials, where their physical characteristics and histories inform new forms and narratives.</p>
+          </li>
+          <li>
+            <h3>Documentary photography</h3>
+            <p>Human experience through character-driven stories, revealing the connections between individuals, their environments, and the passage of time.</p>
+          </li>
+          <li>
+            <h3>Filmmaking</h3>
+            <p>Character-driven storytelling, and independent film productions developed by the studio.</p>
+          </li>
+          <li>
+            <h3>Fine art</h3>
+            <p>Contemporary interpretations of traditional forms, shaped by memory, history and cultural identity.</p>
+          </li>
+          <li>
+            <h3>Installation and mixed media</h3>
+            <p>Objects, landscapes and personal histories brought together to show how meaning carries across generations.</p>
+          </li>
+        </ul>
+        <p class="themes">Material <span>/</span> memory <span>/</span> history <span>/</span> cultural identity <span>/</span> place</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SELECTED WORK =====
+       To add your images: put files in an "images" folder, then replace each
+       <div class="ph">…</div> with <img src="images/your-file.jpg" alt="Describe the work"> -->
+  <section id="work">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <div class="gallery">
+        <figure class="g1">
+          <div class="ph">Image: sculpture</div>
+          <figcaption><strong>Title of work</strong> · Reclaimed materials, 2026</figcaption>
+        </figure>
+        <figure class="g2">
+          <div class="ph">Image: photograph</div>
+          <figcaption><strong>Title of work</strong> · Documentary photograph, 2025</figcaption>
+        </figure>
+        <figure class="g3">
+          <div class="ph">Image: installation</div>
+          <figcaption><strong>Title of work</strong> · Installation, 2025</figcaption>
+        </figure>
+        <figure class="g4">
+          <div class="ph">Image: mixed media</div>
+          <figcaption><strong>Title of work</strong> · Mixed media, 2024</figcaption>
+        </figure>
+        <figure class="g5">
+          <div class="ph">Image: fine art</div>
+          <figcaption><strong>Title of work</strong> · Fine art, 2024</figcaption>
+        </figure>
+        <figure class="g6">
+          <div class="ph">Image: film still</div>
+          <figcaption><strong>Title of film</strong> · Independent film, 2026</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STUDIO ===== -->
+  <section id="studio">
+    <div class="wrap split">
+      <div>
+        <h2>Beyond the artwork</h2>
+        <p style="color: var(--drift); margin: 1rem 0 0; max-width: 34ch;">Beyond the creation of original artworks, Tyler Island Studios develops:</p>
+      </div>
+      <ul class="services">
+        <li>Creative collaborations</li>
+        <li>Cultural projects</li>
+        <li>Exhibitions</li>
+        <li>Educational workshops</li>
+        <li>Independent film productions</li>
+        <li>Original artworks</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Work with the studio</h2>
+      <p>For commissions, exhibitions, collaborations, workshops or film projects, get in touch.</p>
+      <!-- Replace the address below with your real email -->
+      <a class="mail" href="mailto:hello@example.com">hello@example.com</a>
+      <div class="links">
+        <!-- Replace these links with your real profiles, or delete any you don't use -->
+        <a href="https://instagram.com/yourhandle">Instagram</a>
+        <a href="https://vimeo.com/yourhandle">Vimeo</a>
+        <a href="https://github.com/yourusername">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    © <span id="year">2026</span> Tyler Island Studios. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
